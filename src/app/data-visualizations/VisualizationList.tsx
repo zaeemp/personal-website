@@ -17,6 +17,32 @@ function formatDate(iso: string) {
 
 const chip = "rounded-full border px-3 py-1 text-xs transition-colors";
 
+// Notes are plain text with optional Markdown-style links: [text](url).
+// Links to this site (starting with "/") open in the same tab.
+function Note({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return (
+    <p className="mb-4 text-sm leading-relaxed text-muted">
+      {parts.map((part, i) => {
+        const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (!m) return <Fragment key={i}>{part}</Fragment>;
+        const [, label, href] = m;
+        const external = !href.startsWith("/");
+        return (
+          <a
+            key={i}
+            href={href}
+            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+          >
+            {label}
+          </a>
+        );
+      })}
+    </p>
+  );
+}
+
 export default function VisualizationList({ items }: { items: Visualization[] }) {
   const [tag, setTag] = useState<string | null>(null);
   const tags = [...new Set(items.flatMap((v) => v.tags))].sort();
@@ -74,7 +100,10 @@ export default function VisualizationList({ items }: { items: Visualization[] })
                     </button>
                   ))}
                 </div>
-                <h2 className="mb-4 font-serif text-2xl tracking-tight">{viz.title}</h2>
+                <h2 className={`font-serif text-2xl tracking-tight ${viz.note ? "mb-1.5" : "mb-4"}`}>
+                  {viz.title}
+                </h2>
+                {viz.note && <Note text={viz.note} />}
                 <a href={viz.src} target="_blank" rel="noopener noreferrer">
                   <Image
                     src={viz.src}

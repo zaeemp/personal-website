@@ -19,7 +19,7 @@ export default function DataVisualizationsPage() {
       />
       <h1 className="font-serif text-3xl tracking-tight">Data Visualizations</h1>
       <p className="mt-4 text-sm leading-relaxed text-muted">
-        Aiming to put out an insightful data visual every day.
+        Things I got curious about, charted.
       </p>
       <VisualizationList items={getAllVisualizations()} />
     </section>

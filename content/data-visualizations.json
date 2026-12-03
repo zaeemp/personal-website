@@ -1,8 +1,15 @@
 {
+  "kirkland-vs-brands.png": {
+    "title": "Kirkland is a giant in disguise 🛒",
+    "date": "2026-12-03",
+    "tags": ["business", "food"],
+    "note": "As an aside, I had no idea PepsiCo was doing double Coca-Cola's revenue. But Coca-Cola still does $5B more in net income."
+  },
   "big-mac-price-points.png": {
     "title": "A penny under $7 🍔",
     "date": "2026-11-30",
-    "tags": ["canada", "food"]
+    "tags": ["canada", "food"],
+    "note": "For a full map, visit [zaeempatel.com/mcdonalds](/mcdonalds)."
   },
   "toronto-ward-languages.png": {
     "title": "Toronto speaks in 11 accents 🗣️",

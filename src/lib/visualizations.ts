@@ -11,6 +11,7 @@ export interface Visualization {
   alt: string;
   date: string; // YYYY-MM-DD, or "" if not set
   tags: string[];
+  note: string; // optional personal comment shown under the title
   width: number;
   height: number;
 }
@@ -36,14 +37,14 @@ function imageSize(file: string): { width: number; height: number } {
   return { width: 1600, height: 2000 };
 }
 
-type MetaMap = Record<string, { title?: string; date?: string; tags?: string[] }>;
+type MetaMap = Record<string, { title?: string; date?: string; tags?: string[]; note?: string }>;
 
 function readMeta(): MetaMap {
   if (!fs.existsSync(META_FILE)) return {};
   return JSON.parse(fs.readFileSync(META_FILE, "utf-8"));
 }
 
-// Every image in public/data becomes an entry. Its title, date and tags come
+// Every image in public/data becomes an entry. Its title, date, tags and note come
 // from content/data-visualizations.json; the title falls back to the filename.
 // Newest first.
 export function getAllVisualizations(): Visualization[] {
@@ -62,6 +63,7 @@ export function getAllVisualizations(): Visualization[] {
         alt: name,
         date: m.date ?? "",
         tags: (m.tags ?? []).map((t) => t.toLowerCase()),
+        note: m.note ?? "",
         ...imageSize(path.join(VIZ_DIR, filename)),
       };
     })
